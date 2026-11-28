@@ -65,7 +65,7 @@ moon -C example/tcp test --target native --package ppyj663/noise-tcp-example
 moon -C example/tcp run --target native .
 ```
 
-`example/tcp/moon.work` 的成员是 `.` 和 `../..`。因此 `ppyj663/noise@0.2.0` 解析到本仓库的库，而不是 mooncakes。这是文档中的 workspace 本地依赖：<https://docs.moonbitlang.com/en/latest/toolchain/moon/module.html#dependency-management>。`moon.mod` 的 import 不能写本地 path，所以没有把 path 写进库根。
+`example/tcp/moon.work` 的成员是 `.` 和 `../..`。因此 `ppyj663/noise@0.2.1` 解析到本仓库的库，而不是 mooncakes。这是文档中的 workspace 本地依赖：<https://docs.moonbitlang.com/en/latest/toolchain/moon/module.html#dependency-management>。`moon.mod` 的 import 不能写本地 path，所以没有把 path 写进库根。
 
 该示例在 `127.0.0.1` 的临时端口上收发，每条 Noise 消息前有 16 位大端长度，超过 65535 字节会在写入套接字之前拒绝。生产密钥必须来自 CSPRNG。发布后的 `ppyj663/noise` 不包含这个目录，也不依赖 async。要跑 TCP，用仓库，不要用已发布的库包。
 
@@ -146,7 +146,7 @@ moon -C example/tcp test --target native --package ppyj663/noise-tcp-example
 moon -C example/tcp run --target native .
 ```
 
-GitHub Actions 把库和 TCP 分成两个 job。库 job 不调用 `example/tcp`。wasm-gc 在库 job 里只做 check。库 job 在官方最新稳定工具链（Ubuntu、Windows）以及已核实可下载的 `0.10.17+d971670cd`（Ubuntu）上运行；TCP job 只在带 `core/async` 的官方最新稳定工具链上运行（Ubuntu、Windows），不会在 0.10.17 上跑。安装脚本、版本钉死方式和 Windows 上 `moonc` 命令行过长的说明见 [docs/TOOLCHAIN.md](docs/TOOLCHAIN.md)。本地可用 `scripts/accept.sh` 或 `scripts/accept.ps1` 按当前工具链复测，失败返回非 0。`ppyj663/noise@0.2.0` 已发布到 mooncakes，本轮仓库改动不再覆盖该版本。
+GitHub Actions 把库和 TCP 分成两个 job。库 job 不调用 `example/tcp`。wasm-gc 在库 job 里只做 check。库 job 在官方最新稳定工具链（Ubuntu、Windows）以及已核实可下载的 `0.10.17+d971670cd`（Ubuntu）上运行；TCP job 只在带 `core/async` 的官方最新稳定工具链上运行（Ubuntu、Windows），不会在 0.10.17 上跑。安装脚本、版本钉死方式和 Windows 上 `moonc` 命令行过长的说明见 [docs/TOOLCHAIN.md](docs/TOOLCHAIN.md)。本地可用 `scripts/accept.sh` 或 `scripts/accept.ps1` 按当前工具链复测，失败返回非 0。`ppyj663/noise@0.2.1` 已发布到 mooncakes。此前的 `0.2.0` 仍可安装，但不再接收这些修正。
 
 ## 基准
 

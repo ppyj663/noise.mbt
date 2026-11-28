@@ -2,15 +2,17 @@
 
 ## Unreleased
 
-这些改动只在仓库里，不是新的 mooncakes 版本。已发布的 `ppyj663/noise@0.2.0` 保持不变。
+## 0.2.1
 
-- 把 `Buffer::write_bytes` 换成 `write_bytesview`，避免官方 `latest` 上的 moonc 1.0.0-rc1 在 `--deny-warn` 下把弃用警告当成错误。
-- 更正 README：`NX` 是内置模式；`Pattern::parse` 示例不再写成“不在内置名字里”。
+本版本已作为 `ppyj663/noise@0.2.1` 发布到 mooncakes。校验和与文档以注册表为准。
+
 - `scripts/fallback_oracle.py --check` 只比对握手和传输转录，不再因为 cryptography 版本字符串不同而失败。
-- 更新已过期的验证与发布说明，并写明当前钉死的 TCP async 依赖是在 moonc 0.10.20 / 官方 `latest` 上核验的。
+- 更正 README：`NX` 是内置模式；`Pattern::parse` 示例不再写成“不在内置名字里”。同步更正已过期的验证与发布说明。
+- 把 `Buffer::write_bytes` 换成 `write_bytesview`，避免官方 `latest` 上的 moonc 1.0.0-rc1 在 `--deny-warn` 下把弃用警告当成错误。库根仍在已核实的 moonc `0.10.17+d971670cd` 上通过检查。
+- 与当前钉死的 `moonbitlang/async@0.22.9` 一起核验通过的是 moonc 0.10.20 和官方 `latest`；moonc 0.10.19 无法 typecheck 该版本的 async。
 - 修复 Windows 上 TCP 短帧测试在监听套接字关闭过早时的失败（WSAENOTSOCK），并避免等待读取方时客户端未关闭造成的死锁。
 - 增加 `scripts/accept.sh` 与 `scripts/accept.ps1`，按当前工具链复测库、可选 TCP 和可选预言机，失败返回非 0。不运行、不改写基准结果。
-- CI 打印 `moon version --all`，在官方最新稳定工具链和已核实的 `0.10.17+d971670cd` 上检查库，并在 Windows 上运行库与 TCP job。Windows runner 向 GITHUB_PATH 写入原生 `.moon\bin` 路径，避免 Git Bash 的 `/c/Users/...` 形式让后续 PowerShell 步骤找不到 moon。说明见 `docs/TOOLCHAIN.md`。
+- CI 打印 `moon version --all`，在官方 `latest` 和已核实的 `0.10.17+d971670cd` 上检查库，并在 Windows 上运行库与 TCP job。Windows runner 向 GITHUB_PATH 写入原生 `.moon\bin` 路径，避免 Git Bash 的 `/c/Users/...` 形式让后续 PowerShell 步骤找不到 moon。说明见 `docs/TOOLCHAIN.md`。
 
 ## 0.2.0
 

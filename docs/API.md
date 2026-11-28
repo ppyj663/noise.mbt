@@ -1,6 +1,6 @@
 # 公开 API
 
-模块 `ppyj663/noise`，版本字符串 `version` 与 `moon.mod` 同为 `0.2.0`。下面的例子假设：
+模块 `ppyj663/noise`，版本字符串 `version` 与 `moon.mod` 同为 `0.2.1`。下面的例子假设：
 
 ```moonbit
 import "ppyj663/noise"
