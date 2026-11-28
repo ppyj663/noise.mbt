@@ -14,8 +14,11 @@ Run from the repository root:
   python3 scripts/fallback_oracle.py --write
   python3 scripts/fallback_oracle.py --check
 
-`--check` recomputes and exits non-zero if scripts/fallback_oracle.json differs.
-The MoonBit tests compare against that JSON.
+`--check` recomputes the handshake and transport transcripts and exits
+non-zero if they differ from scripts/fallback_oracle.json. The recorded
+`python_cryptography` version is informational; a newer cryptography
+release still passes when the transcripts match. The MoonBit tests
+compare against that JSON.
 """
 
 import argparse
@@ -262,24 +265,54 @@ def build():
     }
 
 
+CASE_KEYS = (
+    "xxfallback_chacha",
+    "xxfallback_aes",
+    "xxfallback_psk0_chacha",
+    "nnfallback_chacha",
+)
+
+
 def main():
     parser = argparse.ArgumentParser()
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--write", action="store_true")
     group.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    payload = json.dumps(build(), indent=2, sort_keys=True) + "\n"
+    payload_obj = build()
+    payload = json.dumps(payload_obj, indent=2, sort_keys=True) + "\n"
     if args.write:
         OUT.write_text(payload)
         print("wrote %s" % OUT)
         print("cryptography %s" % cryptography.__version__)
         return
-    current = OUT.read_text() if OUT.exists() else ""
-    if current != payload:
-        print("fallback oracle JSON does not match a fresh run", file=sys.stderr)
-        print("cryptography %s" % cryptography.__version__, file=sys.stderr)
+    if not OUT.exists():
+        print("missing %s" % OUT, file=sys.stderr)
         sys.exit(1)
-    print("fallback oracle JSON matches")
+    try:
+        current = json.loads(OUT.read_text())
+    except json.JSONDecodeError as exc:
+        print("cannot parse %s: %s" % (OUT, exc), file=sys.stderr)
+        sys.exit(1)
+    mismatches = [key for key in CASE_KEYS if current.get(key) != payload_obj[key]]
+    recorded = current.get("python_cryptography", "unknown")
+    if mismatches:
+        print("fallback oracle transcripts do not match a fresh run", file=sys.stderr)
+        print("mismatched cases: %s" % ", ".join(mismatches), file=sys.stderr)
+        print(
+            "cryptography %s (expected file recorded %s)"
+            % (cryptography.__version__, recorded),
+            file=sys.stderr,
+        )
+        sys.exit(1)
+    print("fallback oracle transcripts match")
+    if recorded != cryptography.__version__:
+        print(
+            "recorded cryptography %s; this run %s"
+            % (recorded, cryptography.__version__)
+        )
+    else:
+        print("cryptography %s" % cryptography.__version__)
 
 
 if __name__ == "__main__":
