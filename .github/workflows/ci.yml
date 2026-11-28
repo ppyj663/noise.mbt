@@ -4,8 +4,9 @@ on:
   push:
   pull_request:
 
-# Official stable installer: https://cli.moonbitlang.com/install/unix.sh
-# and powershell.ps1. Default "latest" is the stable channel, not nightly.
+# Official installer: https://cli.moonbitlang.com/install/unix.sh
+# and powershell.ps1. The default "latest" channel follows the official
+# default, which on 2026-11-28 installed moonc v1.0.0-rc1+3c0520448.
 # The library minimum pin 0.10.17+d971670cd was checked against
 # https://cli.moonbitlang.com/binaries/0.10.17%2Bd971670cd/ (HTTP 200).
 # A bare "0.10.19" tag is not a valid installer version (HTTP 403).

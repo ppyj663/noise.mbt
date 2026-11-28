@@ -8,9 +8,9 @@
 - `moon` 命令文档（含 `moon upgrade`）：<https://docs.moonbitlang.com/en/stable/toolchain/moon/commands.html>
 - Unix 安装脚本：<https://cli.moonbitlang.com/install/unix.sh>
 - Windows 安装脚本：<https://cli.moonbitlang.com/install/powershell.ps1>
-- 官方默认通道 `latest`（稳定版，不是 nightly / pre-release）：<https://cli.moonbitlang.com/binaries/latest/>
+- 官方默认通道 `latest`：<https://cli.moonbitlang.com/binaries/latest/>。本仓库在 2026-11-17 核验时它安装的是 moonc 0.10.20+65efd5b93。2026-11-28 再次安装时，同一通道给出的是 moonc v1.0.0-rc1+3c0520448（moon 0.1.20261126）。因此不要再把“跑官方 latest”直接写成“仍是 0.10.20 稳定版”。
 
-文档里的 `moon upgrade`（不要加 `--dev`）对应稳定通道，但在非交互环境可能因“not a terminal”失败。这种情况下使用上面的官方 installer，默认同样是 `latest`。不要用 nightly 或 beta 来满足“最新稳定版”的要求。
+文档里的 `moon upgrade`（不要加 `--dev`）对应默认通道，但在非交互环境可能因“not a terminal”失败。这种情况下使用上面的官方 installer，默认同样是 `latest`。该通道当前可能给出预发布编译器（例如 1.0.0-rc1）；若需要钉死已核验的 0.10.20，请使用完整版本串 `0.10.20+65efd5b93`。
 
 ## 本仓库的最低支持版本
 

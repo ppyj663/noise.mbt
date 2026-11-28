@@ -16,7 +16,7 @@ pub fn encode_noise_frame(message : Bytes) -> Bytes raise FrameError {
   let n = message.length()
   buf.write_byte((n / 256).to_byte())
   buf.write_byte((n % 256).to_byte())
-  buf.write_bytes(message)
+  buf.write_bytesview(message)
   buf.to_bytes()
 }
 

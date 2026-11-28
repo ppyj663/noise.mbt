@@ -4,6 +4,7 @@
 
 这些改动只在仓库里，不是新的 mooncakes 版本。已发布的 `ppyj663/noise@0.2.0` 保持不变。
 
+- 把 `Buffer::write_bytes` 换成 `write_bytesview`，避免官方 `latest` 上的 moonc 1.0.0-rc1 在 `--deny-warn` 下把弃用警告当成错误。
 - 更正 README：`NX` 是内置模式；`Pattern::parse` 示例不再写成“不在内置名字里”。
 - `scripts/fallback_oracle.py --check` 只比对握手和传输转录，不再因为 cryptography 版本字符串不同而失败。
 - 更新已过期的验证与发布说明，并写明当前钉死的 TCP async 依赖是在 moonc 0.10.20 / 官方 `latest` 上核验的。

@@ -1,8 +1,8 @@
 ///|
 fn concat2(a : Bytes, b : Bytes) -> Bytes {
   let buf = @buffer.Buffer()
-  buf.write_bytes(a)
-  buf.write_bytes(b)
+  buf.write_bytesview(a)
+  buf.write_bytesview(b)
   buf.to_bytes()
 }
 

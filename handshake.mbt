@@ -365,7 +365,7 @@ pub fn Handshake::write_message(
         let pk = dh_public(self.dh, sk)
         self.e_priv = Some(sk)
         self.e_pub = Some(pk)
-        buf.write_bytes(pk)
+        buf.write_bytesview(pk)
         self.sym.mix_hash(pk)
         if self.is_psk {
           self.sym.mix_key(pk)
@@ -375,7 +375,7 @@ pub fn Handshake::write_message(
         match self.s_pub {
           Some(pk) => {
             let ct = self.sym.encrypt_and_hash(pk)
-            buf.write_bytes(ct)
+            buf.write_bytesview(ct)
           }
           None => raise MissingKey
         }
@@ -391,7 +391,7 @@ pub fn Handshake::write_message(
     }
   }
   let ct = self.sym.encrypt_and_hash(payload)
-  buf.write_bytes(ct)
+  buf.write_bytesview(ct)
   let message = buf.to_bytes()
   if message.length() > 65535 {
     raise MessageTooLong
