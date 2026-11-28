@@ -1,20 +1,27 @@
-# 验证记录（工作区，未提交）
+# 验证记录
 
-基线：`71fe9cf0d38ff6509ab34e719ead8e228d7aa6a5`。  
-工具链：`moon 0.1.20261104`，`moonc v0.10.20+65efd5b93`。  
-日期：2026-11-17。没有 commit、push、tag 或 `moon publish`。
+当前远程 `main` 在本次文档修正之前是 `331cbf7c656ee7879584842164dd917dc1b85575`。包版本仍是已发布的 `ppyj663/noise@0.2.0`；本记录里的仓库修正不覆盖该版本。
 
-## 测试
+## 测试（2026-11-28 复测）
 
-库根和 TCP 分开记录。TCP 从根模块拆出之后要重跑库根测试，因为测试集合变了；密码算法和 `bench/main.mbt` 没有改，基准不重跑。
+本机工具链：`moon 0.1.20261029`（ee2274c），`moonc v0.10.19+97801ee1b`。时区 UTC+8。
 
+- 库根 `moon check --deny-warn --target native`：通过。
 - 库根 `moon test -v --target native`：49 通过，0 失败。日志里没有 TCP 测试。其中 `cacophony vectors for supported suites` 通过，断言仍是加载 944、执行 944、跳过 0、消息比较 5664。
-- `moon -C example/tcp test -v --target native --package ppyj663/noise-tcp-example`：3 通过，0 失败。分别是 loopback、短帧和超长帧。不带 `--package` 时 workspace 会把库根测试也算进去，所以记录以这条命令为准。
-- 上一轮在拆分之前，`moon test --target wasm-gc --package ppyj663/noise` 和 js 都是 48 通过。那次库包不含 TCP。本轮没有改这些包的算法测试；wasm-gc / js 不作为本轮新的全量结论，除非日志里有新的运行。
-- `moon publish --dry-run` 未登录时失败，原文是 `Registry login is required; run moon login`。没有登录，也没有读取凭据。`moon package --list` 不需要登录。
+- `moon check --target wasm-gc`：通过（只做类型检查，与 CI 库 job 相同）。
+- `moon fmt --check`：通过。
+- `moon run --target native example` 与 `moon run --target native example/pipe`：通过。
+- `python3 scripts/fallback_oracle.py --check`：四组握手和传输转录与 `scripts/fallback_oracle.json` 一致。本机 cryptography 是 43.0.0，JSON 生成时记录的是 41.0.7。
+- TCP：本机 moonc 0.10.19 与钉死的 `moonbitlang/async@0.22.9` 不能通过 typecheck，报错在该依赖的 deprecated 扩展方法，不在本仓库源码。TCP 以 GitHub Actions 在官方 `latest` 上的结果为准。不带 `--package` 时，`example/tcp/moon.work` 会把库根测试也算进去。
 
-GitHub Actions 还没有被这次改动触发。库 job 不跑 TCP。TCP job 需要 moonc 0.10.19 或更新。不能说 CI 全绿。
+## CI
 
-## 基准
+提交 `331cbf7c656ee7879584842164dd917dc1b85575` 的 GitHub Actions 运行 [44059183989](https://github.com/ppyj663/noise.mbt/actions/runs/44059183989) 已完成，5 个 job 全部成功：
 
-`bench/results/samples.jsonl` 仍是拆分 TCP 之前的测量：229 行，约 31867 字节。`meta.json` 的 `source_tree_sha256` 是 `3dec70a5ee5e9f423d83b28b6e1ccffc7f4606be51a675c359ad38d3a444248c`，排除了 `bench/results/`。本轮没有修改 `bench/main.mbt`、`crypto.mbt`、`handshake.mbt`、`cipherstate.mbt`、`symmetricstate.mbt`、`transport.mbt`、`blake2s.mbt`、`blake2b.mbt`。因此不重跑基准，也不要把拆分之后的整树哈希写成那次计时的源码哈希。补丁 SHA 不写进 `meta.json`。
+- library（ubuntu-latest, latest）
+- library（ubuntu-latest, 0.10.17+d971670cd）
+- library（windows-latest, latest）
+- tcp（ubuntu-latest, latest）
+- tcp（windows-latest, latest）
+
+库 job 不跑 TCP。TCP job 只在官方 `latest` 上运行。完成时间是 2026-11-17 17:54（UTC+8）。

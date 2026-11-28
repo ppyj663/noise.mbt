@@ -1,6 +1,12 @@
 # 2026-11-17 验收核对
 
-基线提交：`71fe9cf0d38ff6509ab34e719ead8e228d7aa6a5`。本文件描述该提交之上的未提交工作区。没有把这些改动推送到 `origin/main`，因此不能声称 GitHub Actions 全绿。
+## 后续状态（2026-11-28）
+
+该文件原先描述 `71fe9cf0d38ff6509ab34e719ead8e228d7aa6a5` 之上尚未提交的工作区。这些改动后来已推到 `main`，当时的头部提交是 `331cbf7c656ee7879584842164dd917dc1b85575`。该提交上 GitHub Actions 的 5 个 job（库：Ubuntu latest、Ubuntu `0.10.17+d971670cd`、Windows latest；TCP：Ubuntu latest、Windows latest）全部成功。`ppyj663/noise@0.2.0` 已发布到 mooncakes。下面的抓取记录仍是 2026-11-17 的原文，没有重新抓取章程页面。
+
+## 当时的工作区说明
+
+基线提交：`71fe9cf0d38ff6509ab34e719ead8e228d7aa6a5`。撰写当时这些改动还在工作区里，尚未推送到 `origin/main`，所以当时不能声称 GitHub Actions 全绿。
 
 ## 抓取过的页面
 
@@ -43,4 +49,4 @@
 | 实质新增 | 有。fallback、DH 策略、边界计数、TCP 回环、逐样本基准 |
 | 许可证与来源 | Apache-2.0。见 `LICENSE`、`NOTICE`、`source-attribution.md`、`THIRD_PARTY.md` |
 | 独立安全审计 | 没有做，文档也不声称做过 |
-| CI 全绿 | 未核实。工作流还没有被这次改动触发 |
+| CI 全绿 | 撰写当时未核实。后续已推送，见上方 2026-11-28 状态 |

@@ -1,8 +1,8 @@
-# 0.2.0 发布前检查（尚未发布）
+# 0.2.0 发布检查
 
-这不是已经完成的发布。
+`ppyj663/noise@0.2.0` 已发布到 mooncakes。本页保留当时的发布前清单，便于对照。仓库里随后的文档和 CI 修正不覆盖这个已发布版本。
 
-## 候选
+## 已发布内容
 
 - 版本：`moon.mod` 和 `lib.mbt` 的 `0.2.0`
 - 模块：`ppyj663/noise`
@@ -22,9 +22,9 @@
 
 不应进入补丁或包的内容：`_build/`、`.mooncakes/`、`pkg.generated.mbti`、任何 token。
 
-## 建议命令
+## 当时使用的命令
 
-在已登录 ppyj663 且 `moon login` 已保存的机器上，应用补丁并复测之后：
+在已登录且 `moon login` 已保存的机器上，应用补丁并复测之后：
 
 ```bash
 moon update
@@ -35,13 +35,13 @@ moon publish --dry-run
 moon publish
 ```
 
-`moon package --list` 不需要登录，用来确认归档里没有 `example/tcp` 和 async。`moon publish --dry-run` 在未登录时会停在 “Registry login is required”；不要为了干跑去读或打印凭据。本工作区没有执行真正的 `moon publish`，也没有打 tag。
+`moon package --list` 不需要登录，用来确认归档里没有 `example/tcp` 和 async。`moon publish --dry-run` 在未登录时会停在 “Registry login is required”；不要为了干跑去读或打印凭据。
 
-TCP 不随库发布。仓库里的单独命令是 `moon -C example/tcp test --target native --package ppyj663/noise-tcp-example`，需要 moonc 0.10.19 或更新。不带 `--package` 时，`example/tcp/moon.work` 会把库根也算进同一次 `moon test`。
+TCP 不随库发布。仓库里的单独命令是 `moon -C example/tcp test --target native --package ppyj663/noise-tcp-example`。与当前钉死的 `moonbitlang/async@0.22.9` 一起核验通过的是 moonc 0.10.20 和官方 `latest`。不带 `--package` 时，`example/tcp/moon.work` 会把库根也算进同一次 `moon test`。
 
-## 发布前仍要人工看的事
+## 发布前后仍要核对的事
 
 - 复测日志是否仍是 944 条向量、5664 条消息、0 跳过。
-- `python3 scripts/fallback_oracle.py --check` 在本机的 cryptography 版本上是否仍一致。生成该 JSON 时是 41.0.7。
-- `moon search ppyj663/noise` 是否仍没有同名已发布模块。
-- GitHub Actions 只有在推送之后才会跑。推送前不能写成 CI 已绿。
+- `python3 scripts/fallback_oracle.py --check` 的握手和传输转录是否仍与 `scripts/fallback_oracle.json` 一致。生成该 JSON 时是 cryptography 41.0.7；`--check` 比的是转录，不是版本字符串。
+- 已发布模块以 mooncakes 注册表为准。
+- GitHub Actions 只有在推送之后才会跑。提交 `331cbf7c656ee7879584842164dd917dc1b85575` 上的 CI 已经全绿，见 `docs/VERIFICATION.md`。

@@ -15,7 +15,7 @@
 ## 本仓库的最低支持版本
 
 - **库根**（`moon check` / `moon test --target native`、两个根目录 example）：moonc **0.10.17** 或更新。库根不依赖 `moonbitlang/async`。
-- **TCP 示例**（`example/tcp`）：需要工具链附带的 `moonbitlang/core/async`。moonc **0.10.17** 的 core 没有这个导入，因此 TCP 不能在 0.10.17 上构建。当前官方 `latest`（本仓库核验时为 moonc **0.10.20+65efd5b93**，core 同版本且含 `core/async`）可以运行 TCP。
+- **TCP 示例**（`example/tcp`）：需要工具链附带的 `moonbitlang/core/async`。moonc **0.10.17** 的 core 没有这个导入，因此 TCP 不能在 0.10.17 上构建。与当前钉死的 `moonbitlang/async@0.22.9` 一起核验通过的是官方 `latest`（本仓库核验时为 moonc **0.10.20+65efd5b93**）。在 moonc 0.10.19 上，该版本的 async 不能通过 typecheck。
 
 安装脚本接受带完整修订号的版本串，例如：
 
@@ -25,7 +25,7 @@ curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s "0.10.20+65efd5
 curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s latest
 ```
 
-Windows 可以把同样的字符串赋给 `MOONBIT_INSTALL_VERSION`，再执行官方 `powershell.ps1`。这些钉死版本已对 `https://cli.moonbitlang.com/binaries/<version>/` 做过存在性检查（`+` 在 URL 里编码为 `%2B`）。**不要使用不带哈希的 `0.10.19` 作为安装标签**，该路径会返回 403。若要使用 0.10.19 及以上的能力（例如 TCP），请安装官方 `latest`，或使用已确认存在的完整版本串。
+Windows 可以把同样的字符串赋给 `MOONBIT_INSTALL_VERSION`，再执行官方 `powershell.ps1`。这些钉死版本已对 `https://cli.moonbitlang.com/binaries/<version>/` 做过存在性检查（`+` 在 URL 里编码为 `%2B`）。**不要使用不带哈希的 `0.10.19` 作为安装标签**，该路径会返回 403。若要运行 TCP 示例，请安装官方 `latest`，或使用已确认存在、且能与 `moonbitlang/async@0.22.9` 一起通过 typecheck 的完整版本串（核验过的是 `0.10.20+65efd5b93`）。
 
 ## CI 实际做什么
 

@@ -56,7 +56,7 @@ let _pt = recv.read_message(ct)
 
 `moon run example` 的传输阶段还会做一次 `rekey`，并打印握手哈希。`moon run example/pipe` 在同一进程里串起 XX 和 XXfallback，它不是 TCP。
 
-TCP 回环在独立模块 `example/tcp`，需要带 `moonbitlang/core/async` 的工具链。moonc 0.10.17 的 core 没有这个导入，所以该示例注明 moonc 0.10.19 或更新；这里用 moonc 0.10.20 跑通。它不进入库根的 `moon check` / `moon test`。
+TCP 回环在独立模块 `example/tcp`，需要带 `moonbitlang/core/async` 的工具链。moonc 0.10.17 的 core 没有这个导入。与当前钉死的 `moonbitlang/async@0.22.9` 一起核验通过的是 moonc 0.10.20 和官方 `latest`；在 moonc 0.10.19 上，该版本的 async 不能通过 typecheck。它不进入库根的 `moon check` / `moon test`。
 
 ```bash
 moon -C example/tcp update
@@ -82,7 +82,7 @@ moon -C example/tcp run --target native .
 
 协议名例子：`Noise_XX_25519_ChaChaPoly_SHA256`、`Noise_NNpsk0_25519_AESGCM_SHA512`、`Noise_IK_448_ChaChaPoly_BLAKE2b`。
 
-自定义模式示例（NX 不在内置名字里，但状态机可以直接跑）：
+自定义模式可以用 `Pattern::parse` 写出。下面这段与内置 `NX` 的形状相同，也可以改写成其他合法记号序列：
 
 ```text
 -> e
@@ -118,7 +118,7 @@ Cacophony 中本库执行的组合是 **944** 条向量、**5664** 条消息比�
 
 向量文件是 `vectors/cacophony.json`，来源见 `vectors/ATTRIBUTION.md`。测试实际加载的是 `vectors_data.mbt` 里的紧凑 JSON，SHA-256 为 `e2f1ddfbf5297125bdd10558ba7701fbae5d5b2b423b65d022d013ad066aacd0`。
 
-`fallback` 把发起方第一条可作预消息的报文（`e`、`s` 或 `e, s`）改成发起方预消息，并由响应方发送下一条。DH 记号不交换。协议名会进入 `h`，所以 `XXfallback` 不是 XX 的续传。响应方必须事先调用 `remote_ephemeral_public`。可复现预言机是 `scripts/fallback_oracle.py`，预期输出是 `scripts/fallback_oracle.json`（cryptography 41.0.7）。`python3 scripts/fallback_oracle.py --check` 会重算并比对。
+`fallback` 把发起方第一条可作预消息的报文（`e`、`s` 或 `e, s`）改成发起方预消息，并由响应方发送下一条。DH 记号不交换。协议名会进入 `h`，所以 `XXfallback` 不是 XX 的续传。响应方必须事先调用 `remote_ephemeral_public`。可复现预言机是 `scripts/fallback_oracle.py`，预期转录写在 `scripts/fallback_oracle.json`（生成时用 cryptography 41.0.7）。`python3 scripts/fallback_oracle.py --check` 重算握手和传输转录并比对；本机 cryptography 版本可以不同，只要转录一致就会通过。
 
 ## 安装与使用
 
@@ -177,6 +177,9 @@ noise.mbt/
 ├── moon.pkg
 ├── *.mbt                   库实现与测试
 ├── example/main.mbt        XX 握手示例
+├── example/pipe/           同进程内存管道（XX 与 XXfallback）
+├── example/tcp/            独立 TCP 回环模块，不进入发布包
+├── bench/                  本机基准脚本与已记录样本
 ├── vectors/                Cacophony 适用向量与署名
 ├── scripts/check_repo.sh   本地仓库自查
 ├── scripts/accept.sh       当前工具链验收（Unix）
