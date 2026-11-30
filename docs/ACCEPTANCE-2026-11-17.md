@@ -2,7 +2,7 @@
 
 ## 后续状态（2026-11-28）
 
-该文件原先描述 `71fe9cf0d38ff6509ab34e719ead8e228d7aa6a5` 之上尚未提交的工作区。这些改动后来已推到 `main`，当时的头部提交是 `331cbf7c656ee7879584842164dd917dc1b85575`。该提交上 GitHub Actions 的 5 个 job（库：Ubuntu latest、Ubuntu `0.10.17+d971670cd`、Windows latest；TCP：Ubuntu latest、Windows latest）全部成功。`ppyj663/noise@0.2.0` 已发布到 mooncakes。下面的抓取记录仍是 2026-11-17 的原文，没有重新抓取章程页面。
+该文件原先描述 `71fe9cf0d38ff6509ab34e719ead8e228d7aa6a5` 之上尚未提交的工作区。这些改动后来已推到 `main`，当时的头部提交是 `331cbf7c656ee7879584842164dd917dc1b85575`。该提交上 GitHub Actions 的 5 个 job（库：Ubuntu latest、Ubuntu `0.10.17+d971670cd`、Windows latest；TCP：Ubuntu latest、Windows latest）全部成功。`ppyj663/noise@0.2.0` 已发布到 mooncakes。2026-11-30 起，仓库主线把最低编译器定为 moonc 1.0.0-rc1，默认 CI 矩阵不再包含低于 rc1 的必过作业。下面的抓取记录仍是 2026-11-17 的原文，没有重新抓取章程页面。
 
 ## 当时的工作区说明
 

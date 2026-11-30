@@ -10,7 +10,7 @@ This library is a MoonBit implementation of the Noise Protocol Framework handsha
 
 仓库地址：<https://github.com/ppyj663/noise.mbt>。模块名是 `ppyj663/noise`。
 
-库根只依赖 [cc06b/mooncry](https://github.com/cc06b/mooncry) `0.95.0`（Apache-2.0）。不依赖 `moonbitlang/async`。在 moonc 0.10.17 上应能执行下面的库命令；本仓库在 moonc 0.10.20 上复测。
+库根只依赖 [cc06b/mooncry](https://github.com/cc06b/mooncry) `0.95.0`（Apache-2.0）。不依赖 `moonbitlang/async`。主线 / 验收最低编译器是 moonc 1.0.0-rc1。请先安装官方 `latest`（2026-11-30 与 `1.0.0-rc1+3c0520448` 为同一套二进制），再执行下面的库命令。这不是“已发布的稳定 1.0”，也不保证外部验收通过。
 
 ```bash
 git clone https://github.com/ppyj663/noise.mbt
@@ -56,7 +56,7 @@ let _pt = recv.read_message(ct)
 
 `moon run example` 的传输阶段还会做一次 `rekey`，并打印握手哈希。`moon run example/pipe` 在同一进程里串起 XX 和 XXfallback，它不是 TCP。
 
-TCP 回环在独立模块 `example/tcp`，需要带 `moonbitlang/core/async` 的工具链。moonc 0.10.17 的 core 没有这个导入。与当前钉死的 `moonbitlang/async@0.22.9` 一起核验通过的是 moonc 0.10.20 和官方 `latest`；在 moonc 0.10.19 上，该版本的 async 不能通过 typecheck。它不进入库根的 `moon check` / `moon test`。
+TCP 回环在独立模块 `example/tcp`，需要带 `moonbitlang/core/async` 的工具链。与当前钉死的 `moonbitlang/async@0.22.9` 一起核验通过的是官方 `latest`（moonc 1.0.0-rc1）。低于 1.0.0-rc1 的编译器不是本仓库主线。它不进入库根的 `moon check` / `moon test`。
 
 ```bash
 moon -C example/tcp update
@@ -146,7 +146,7 @@ moon -C example/tcp test --target native --package ppyj663/noise-tcp-example
 moon -C example/tcp run --target native .
 ```
 
-GitHub Actions 把库和 TCP 分成两个 job。库 job 不调用 `example/tcp`。wasm-gc 在库 job 里只做 check。库 job 在官方最新稳定工具链（Ubuntu、Windows）以及已核实可下载的 `0.10.17+d971670cd`（Ubuntu）上运行；TCP job 只在带 `core/async` 的官方最新稳定工具链上运行（Ubuntu、Windows），不会在 0.10.17 上跑。安装脚本、版本钉死方式和 Windows 上 `moonc` 命令行过长的说明见 [docs/TOOLCHAIN.md](docs/TOOLCHAIN.md)。本地可用 `scripts/accept.sh` 或 `scripts/accept.ps1` 按当前工具链复测，失败返回非 0。`ppyj663/noise@0.2.1` 已发布到 mooncakes。此前的 `0.2.0` 仍可安装，但不再接收这些修正。
+GitHub Actions 把库和 TCP 分成两个 job。库 job 不调用 `example/tcp`。wasm-gc 在库 job 里只做 check。库 job 和 TCP job 都只在官方 `latest` 上运行（Ubuntu、Windows）。2026-11-30 该通道与 moonc `1.0.0-rc1+3c0520448` 为同一套二进制；不要把它写成“最新稳定工具链”。默认 CI 矩阵不再包含低于 1.0.0-rc1 的编译器。安装脚本、版本钉死方式和 Windows 上 `moonc` 命令行过长的说明见 [docs/TOOLCHAIN.md](docs/TOOLCHAIN.md)。本地可用 `scripts/accept.sh` 或 `scripts/accept.ps1` 按当前工具链复测，失败返回非 0。`ppyj663/noise@0.2.1` 已发布到 mooncakes。本轮只改说明和 CI，不覆盖已发布包版本。
 
 ## 基准
 

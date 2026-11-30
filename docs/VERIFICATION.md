@@ -25,3 +25,10 @@
 - tcp（windows-latest, latest）
 
 库 job 不跑 TCP。TCP job 只在官方 `latest` 上运行。完成时间是 2026-11-17 17:54（UTC+8）。
+
+## 之后的 CI（0.2.1 与主线调整）
+
+发布 `ppyj663/noise@0.2.1` 的提交 `e84dd62901999f55d011191eb178d4f69866b088` 上，运行 [46115344273](https://github.com/ppyj663/noise.mbt/actions/runs/46115344273) 仍包含当时的 5 个 job（库：Ubuntu latest、Ubuntu 旧编译器兼容岗、Windows latest；TCP：Ubuntu latest、Windows latest），全部成功。其中 official `latest` 岗打印的是 `moonc v1.0.0-rc1+3c0520448`。完成时间是 2026-11-28 14:14（UTC+8）。
+
+随后的仓库改动把主线 / 验收最低编译器定为 moonc 1.0.0-rc1，并从默认 CI 矩阵中去掉低于 rc1 的必过作业。库与 TCP job 都只在官方 `latest` 上运行。2026-11-30 该通道与 `1.0.0-rc1+3c0520448` 为同一套二进制。这不覆盖已发布的 `0.2.1` 包版本，也不保证外部验收通过。上面 2026-11-28 的本机复测记录仍按当时工具链保留。
+
