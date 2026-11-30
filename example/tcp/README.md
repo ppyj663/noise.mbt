@@ -4,7 +4,7 @@
 
 它使用 `moonbitlang/async` 0.22.9。该版本导入 `moonbitlang/core/async`。本示例的主线工具链是官方 `latest`（2026-11-30 与 moonc `1.0.0-rc1+3c0520448` 为同一套二进制），不是低于 1.0.0-rc1 的编译器。
 
-`moon.work` 把本目录和仓库根列为成员。`moon.mod` 里的 `ppyj663/noise@0.2.1` 因此使用旁边的本地库，版本号不从 mooncakes 解析。库根的 `moon.mod` 不引用本模块。
+`moon.work` 把本目录和仓库根列为成员。`moon.mod` 里的 `ppyj663/noise@0.2.2` 因此使用旁边的本地库，版本号不从 mooncakes 解析。库根的 `moon.mod` 不引用本模块。
 
 ```bash
 moon -C example/tcp update
