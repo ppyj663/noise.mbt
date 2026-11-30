@@ -224,7 +224,7 @@ Transport (Split 得到的两个 CipherState)
 
 mooncry 0.95.0 的 `blake2s` / `blake2b` 在输入长度是分组的正整数倍时，会把最后一个满分组当成非结束分组，再多压缩一个空的结束分组。Noise 的 `MixHash` 和 `Split` 会走到这个长度，因此这两条哈希在本仓库实现。
 
-仍不支持、会返回 `Unsupported` 的名字包括 `hfs` 以及第一条消息不能当成预消息的 `fallback`（例如 `NKfallback`）。`pskN` 与 `fallback` 按名字里的顺序应用。`XXpsk0+fallback` 不合法，因为插入 `psk` 后的第一条消息不再是预消息。多个 PSK 用 `Builder::psks` 按修饰符出现顺序提供。
+仍不支持的名字里，`hfs` 这类未实现的修饰符会返回 `Unsupported`。第一条消息不能当成预消息的 `fallback`（例如 `NKfallback`、`IKfallback`、`XXpsk0+fallback`）会返回 `InvalidInput`：修饰符本身是认识的，只是不能应用到该模式。`pskN` 与 `fallback` 按名字里的顺序应用。`XXpsk0+fallback` 不合法，因为插入 `psk` 后的第一条消息不再是预消息。多个 PSK 用 `Builder::psks` 按修饰符出现顺序提供。
 
 ## 移植来源与许可证
 

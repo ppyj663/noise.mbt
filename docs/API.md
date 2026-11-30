@@ -20,8 +20,8 @@ import "moonbitlang/core/encoding/utf8"
 | `HandshakeFailed` | 这一轮已经失败，对象应丢弃 |
 | `TruncatedMessage` | 握手消息比模式要求的更短 |
 | `MessageTooLong` | 握手或传输消息超过 65535 字节。传输在加密前拒绝 |
-| `InvalidInput(String)` | 长度、协议名或可选的全零 DH 策略 |
-| `Unsupported(String)` | 不认识的算法名，或当前不能应用的修饰符以外的名字 |
+| `InvalidInput(String)` | 长度、协议名、可选的全零 DH 策略，或已认识但不能应用到该模式的修饰符（例如第一条消息不能当成预消息的 `fallback`） |
+| `Unsupported(String)` | 不认识的算法名、不认识的模式名，或未实现的修饰符（例如 `hfs`） |
 
 ## 安装后的最小握手
 

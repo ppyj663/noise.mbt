@@ -6,6 +6,7 @@
 
 - 把主线 / 验收最低编译器定为 moonc 1.0.0-rc1。官方 `latest` 在 2026-11-30 与 `1.0.0-rc1+3c0520448` 为同一套二进制，文档不再把它写成“最新稳定工具链”。这不保证外部验收通过。
 - CI 默认矩阵只跑官方 `latest`（Ubuntu / Windows 的库与 TCP job）。不再把低于 1.0.0-rc1 的编译器作为必过作业。
+- 更正文档：第一条消息不能当成预消息的 `fallback`（例如 `NKfallback`）返回 `InvalidInput`，不是 `Unsupported`。`hfs` 仍返回 `Unsupported`。
 
 ## 0.2.1
 
